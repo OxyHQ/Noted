@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "Hakuna nakala ya maandishi bado",
+    "transcriptBody": "Maandishi ya rekodi yataonekana hapa yakipatikana.",
+    "trySearch": "Jaribu neno lingine au futa utafutaji.",
+    "linkReadFailed": "Imeshindwa kupakia madokezo ya kuunganisha",
+    "linkReadFailedBody": "Funga kisanduku hiki kisha ukifungue tena ili kupakia madokezo yako.",
+    "linkNoNotes": "Hakuna madokezo ya kuunganisha bado",
+    "linkNoNotesBody": "Weka kichwa kwenye dokezo lingine ili uweze kuliunganisha hapa.",
+    "historyErrorBody": "Angalia muunganisho wako kisha ujaribu kupakia historia ya matoleo tena.",
+    "createLabelHere": "Andika jina hapo juu ili kuunda lebo yako ya kwanza.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

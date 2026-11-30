@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "এখনও কোনো প্রতিলিপি নেই",
+    "transcriptBody": "প্রতিলিপি পাওয়া গেলে তার লেখা এখানে দেখা যাবে।",
+    "trySearch": "অন্য শব্দ দিয়ে চেষ্টা করুন বা অনুসন্ধান মুছে দিন।",
+    "linkReadFailed": "লিঙ্ক করার জন্য নোট লোড করা যায়নি",
+    "linkReadFailedBody": "নোট আবার লোড করতে এই সংলাপটি বন্ধ করে আবার খুলুন।",
+    "linkNoNotes": "লিঙ্ক করার মতো নোট এখনও নেই",
+    "linkNoNotesBody": "অন্য একটি নোটের শিরোনাম দিন, তাহলে সেটি এখানে লিঙ্ক করা যাবে।",
+    "historyErrorBody": "সংযোগ পরীক্ষা করে সংস্করণের ইতিহাস আবার লোড করুন।",
+    "createLabelHere": "প্রথম লেবেল তৈরি করতে উপরে একটি নাম লিখুন।",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

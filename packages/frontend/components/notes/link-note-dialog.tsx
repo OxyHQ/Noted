@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView } from 'react-native';
 import { TextFieldInput } from '@oxy.so/bloom/text-field';
+import { Loading } from '@oxy.so/bloom/loading';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Text } from '@/components/ui/text';
 import { EmptyState } from '@/components/empty-state';
@@ -22,7 +23,7 @@ export function LinkNoteDialog({ open, onOpenChange, currentId, onPick }: LinkNo
   const { t } = useTranslation();
   const { colors } = useColorScheme();
   const [query, setQuery] = React.useState('');
-  const { data } = useNotes({ view: 'active', q: query });
+  const { data, error, isLoading } = useNotes({ view: 'active', q: query });
   // A link reads as its target's title, so an untitled note has nothing to show.
   const candidates = data.filter((note) => note.id !== currentId && note.title.trim() !== '');
 
@@ -48,8 +49,25 @@ export function LinkNoteDialog({ open, onOpenChange, currentId, onPick }: LinkNo
           autoFocus
         />
         <ScrollView className="max-h-72">
-          {candidates.length === 0 ? (
-            <EmptyState sticker="search" title={t('notes.linkNoResults')} />
+          {isLoading ? (
+            <Loading variant="inline" />
+          ) : error ? (
+            <EmptyState
+              compact
+              sticker="loadError"
+              title={t('emptyStates.linkReadFailed')}
+              subtitle={t('emptyStates.storeErrorSubtitle')}
+            />
+          ) : candidates.length === 0 ? (
+            <EmptyState
+              compact
+              sticker={query.trim() ? 'search' : 'notes'}
+              title={t(query.trim() ? 'notes.linkNoResults' : 'emptyStates.linkNoNotes')}
+              subtitle={t(query.trim() ? 'emptyStates.trySearch' : 'emptyStates.linkNoNotesBody')}
+              action={
+                query.trim() ? { label: t('common.clear'), onPress: () => setQuery('') } : undefined
+              }
+            />
           ) : (
             candidates.map((note) => (
               <Pressable

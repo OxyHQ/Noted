@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "Belum ada transkrip",
+    "transcriptBody": "Teks transkrip akan muncul di sini saat tersedia.",
+    "trySearch": "Coba kata lain atau hapus pencarian.",
+    "linkReadFailed": "Catatan untuk ditautkan tidak dapat dimuat",
+    "linkReadFailedBody": "Tutup dialog ini lalu buka kembali untuk memuat ulang catatan.",
+    "linkNoNotes": "Belum ada catatan untuk ditautkan",
+    "linkNoNotesBody": "Beri judul pada catatan lain agar dapat ditautkan di sini.",
+    "historyErrorBody": "Periksa koneksi lalu coba muat ulang riwayat versi.",
+    "createLabelHere": "Masukkan nama di atas untuk membuat label pertama.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

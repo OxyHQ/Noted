@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { ChevronDown, ChevronRight, Search } from 'lucide-react-native';
+import { Loading } from '@oxy.so/bloom/loading';
 
 import { Text } from '@/components/ui/text';
 import { EmptyState } from '@/components/empty-state';
@@ -24,7 +25,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 export function TranscriptPanel({ noteId }: { noteId: string }) {
   const { data: captures } = useNoteCaptures(noteId);
   const capture = captures[0];
-  const { data: segments } = useCaptureTranscript(capture?.id);
+  const { data: segments, isLoading, error } = useCaptureTranscript(capture?.id);
   const { colors } = useColorScheme();
   const { t } = useTranslation();
 
@@ -35,7 +36,7 @@ export function TranscriptPanel({ noteId }: { noteId: string }) {
   const results = useMemo(() => searchTranscript(lines, query), [lines, query]);
   const shown = query.trim() === '' ? lines.map((line) => ({ line, matches: [] })) : results;
 
-  if (!capture || lines.length === 0) return null;
+  if (!capture) return null;
 
   return (
     <View className="mt-4 rounded-xl border border-border">
@@ -52,26 +53,48 @@ export function TranscriptPanel({ noteId }: { noteId: string }) {
         <Text className="flex-1 text-sm font-medium text-foreground">
           {t('capture.transcript.title')}
         </Text>
-        <Text className="text-xs text-muted-foreground">{lines.length}</Text>
+        {lines.length > 0 ? (
+          <Text className="text-xs text-muted-foreground">{lines.length}</Text>
+        ) : null}
       </Pressable>
 
       {open && (
         <View className="gap-2 border-t border-border px-3 py-3">
-          <View className="flex-row items-center gap-2 rounded-lg bg-muted px-2.5 py-1.5">
-            <Search size={14} color={colors.mutedForeground} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              placeholder={t('capture.transcript.search')}
-              placeholderTextColor={colors.mutedForeground}
-              className="flex-1 text-sm text-foreground"
-            />
-          </View>
+          {lines.length > 0 ? (
+            <View className="flex-row items-center gap-2 rounded-lg bg-muted px-2.5 py-1.5">
+              <Search size={14} color={colors.mutedForeground} />
+              <TextInput
+                value={query}
+                onChangeText={setQuery}
+                placeholder={t('capture.transcript.search')}
+                placeholderTextColor={colors.mutedForeground}
+                className="flex-1 text-sm text-foreground"
+              />
+            </View>
+          ) : null}
 
-          {shown.length === 0 ? (
+          {isLoading && lines.length === 0 ? (
+            <Loading variant="inline" />
+          ) : error && lines.length === 0 ? (
             <EmptyState
+              compact
+              sticker="loadError"
+              title={t('emptyStates.storeErrorTitle')}
+              subtitle={t('emptyStates.storeErrorSubtitle')}
+            />
+          ) : lines.length === 0 ? (
+            <EmptyState
+              compact
+              sticker="notes"
+              title={t('emptyStates.transcriptTitle')}
+              subtitle={t('emptyStates.transcriptBody')}
+            />
+          ) : shown.length === 0 ? (
+            <EmptyState
+              compact
               sticker="search"
               title={t('capture.transcript.noMatches')}
+              subtitle={t('emptyStates.trySearch')}
               action={{ label: t('common.clear'), onPress: () => setQuery('') }}
             />
           ) : (

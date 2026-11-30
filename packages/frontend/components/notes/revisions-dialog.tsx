@@ -46,9 +46,15 @@ export function RevisionsDialog({ open, onOpenChange, noteId, onRestore }: Revis
         </DialogHeader>
         <ScrollView className="max-h-80">
           {revisions.isError ? (
-            <EmptyState sticker="loadError" title={t('notes.historyOffline')} />
+            <EmptyState
+              compact
+              sticker="loadError"
+              title={t('notes.historyOffline')}
+              subtitle={t('emptyStates.historyErrorBody')}
+              action={{ label: t('emptyStates.retry'), onPress: () => void revisions.refetch() }}
+            />
           ) : items.length === 0 && !revisions.isLoading ? (
-            <EmptyState sticker="notes" title={t('notes.historyEmpty')} />
+            <EmptyState compact sticker="notes" title={t('notes.historyEmpty')} />
           ) : (
             items.map((revision) => (
               <Pressable

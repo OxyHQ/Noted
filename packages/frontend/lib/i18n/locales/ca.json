@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "Encara no hi ha transcripció",
+    "transcriptBody": "El text de la transcripció apareixerà aquí quan estigui disponible.",
+    "trySearch": "Prova una altra paraula o esborra la cerca.",
+    "linkReadFailed": "No s’han pogut carregar les notes per enllaçar",
+    "linkReadFailedBody": "Tanca aquest diàleg i torna’l a obrir per recarregar les notes.",
+    "linkNoNotes": "Encara no hi ha notes per enllaçar",
+    "linkNoNotesBody": "Posa un títol a una altra nota per enllaçar-la aquí.",
+    "historyErrorBody": "Comprova la connexió i torna a carregar l’historial de versions.",
+    "createLabelHere": "Escriu un nom a dalt per crear la primera etiqueta.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

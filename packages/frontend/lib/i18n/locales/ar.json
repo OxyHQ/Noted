@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "لا يوجد نص مفرغ بعد",
+    "transcriptBody": "سيظهر نص التفريغ هنا عندما يصبح متاحًا.",
+    "trySearch": "جرّب كلمة أخرى أو امسح البحث.",
+    "linkReadFailed": "تعذر تحميل الملاحظات المراد ربطها",
+    "linkReadFailedBody": "أغلق هذه النافذة وافتحها مجددًا لإعادة تحميل الملاحظات.",
+    "linkNoNotes": "لا توجد ملاحظات لربطها بعد",
+    "linkNoNotesBody": "أضف عنوانًا لملاحظة أخرى لتتمكن من ربطها هنا.",
+    "historyErrorBody": "تحقق من اتصالك وحاول تحميل سجل الإصدارات من جديد.",
+    "createLabelHere": "أدخل اسمًا أعلاه لإنشاء أول تصنيف.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

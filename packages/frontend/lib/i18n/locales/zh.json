@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "暂无转写",
+    "transcriptBody": "转写可用后，文本会显示在这里。",
+    "trySearch": "试试其他词语，或清除搜索内容。",
+    "linkReadFailed": "无法加载可链接的笔记",
+    "linkReadFailedBody": "关闭并重新打开此对话框以重新加载笔记。",
+    "linkNoNotes": "暂无可链接的笔记",
+    "linkNoNotesBody": "给另一条笔记添加标题，即可在这里链接它。",
+    "historyErrorBody": "请检查网络连接，然后重新加载版本记录。",
+    "createLabelHere": "在上方输入名称以创建第一个标签。",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "Транскрипции пока нет",
+    "transcriptBody": "Текст транскрипции появится здесь, когда будет готов.",
+    "trySearch": "Попробуйте другое слово или очистите поиск.",
+    "linkReadFailed": "Не удалось загрузить заметки для ссылки",
+    "linkReadFailedBody": "Закройте это окно и откройте его снова, чтобы загрузить заметки.",
+    "linkNoNotes": "Пока нет заметок для ссылки",
+    "linkNoNotesBody": "Дайте другой заметке название, чтобы добавить здесь ссылку на неё.",
+    "historyErrorBody": "Проверьте подключение и попробуйте снова загрузить историю версий.",
+    "createLabelHere": "Введите имя выше, чтобы создать первую метку.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",
