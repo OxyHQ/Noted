@@ -11,6 +11,8 @@
     "node": ">=24.20.0"
   },
   "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "verify": "bun scripts/pre-push.mjs --all",
     "dev": "bun run --filter '*' dev",
     "dev:frontend": "bun run --filter @noted/frontend dev -- --clear --tunnel",
     "build": "bun run build:frontend",
