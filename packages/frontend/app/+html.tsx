@@ -34,13 +34,13 @@ export default function Root({ children }: PropsWithChildren) {
           property="og:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta property="og:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=2" />
+        <meta property="og:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=76a66cb824" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="Two artists work at a tabletop shaped like the orange Noted symbol."
+          content="Two artists arrange paper around the orange Noted symbol."
         />
 
         {/* Twitter Card Meta Tags */}
@@ -51,10 +51,10 @@ export default function Root({ children }: PropsWithChildren) {
           name="twitter:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=2" />
+        <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=76a66cb824" />
         <meta
           name="twitter:image:alt"
-          content="Two artists work at a tabletop shaped like the orange Noted symbol."
+          content="Two artists arrange paper around the orange Noted symbol."
         />
 
         {/* Theme color for mobile browsers */}
