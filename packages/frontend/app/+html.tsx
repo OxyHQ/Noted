@@ -40,7 +40,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="The orange Noted symbol rises from an open sketchbook on a blue desk."
+          content="A silver-haired maker holds the orange Noted symbol among paper cut-outs."
         />
 
         {/* Twitter Card Meta Tags */}
@@ -54,7 +54,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=2" />
         <meta
           name="twitter:image:alt"
-          content="The orange Noted symbol rises from an open sketchbook on a blue desk."
+          content="A silver-haired maker holds the orange Noted symbol among paper cut-outs."
         />
 
         {/* Theme color for mobile browsers */}
