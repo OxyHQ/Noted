@@ -34,17 +34,28 @@ export default function Root({ children }: PropsWithChildren) {
           property="og:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta property="og:image" content="https://noted.oxy.so/icon-512.png" />
+        <meta property="og:image" content="https://noted.oxy.so/og-image-editorial.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Two people arrange and write notes on the large blue and cream Noted logo."
+        />
 
         {/* Twitter Card Meta Tags */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://noted.oxy.so/" />
-        <meta property="twitter:title" content="Noted" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://noted.oxy.so/" />
+        <meta name="twitter:title" content="Noted" />
         <meta
-          property="twitter:description"
+          name="twitter:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta property="twitter:image" content="https://noted.oxy.so/icon-512.png" />
+        <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg" />
+        <meta
+          name="twitter:image:alt"
+          content="Two people arrange and write notes on the large blue and cream Noted logo."
+        />
 
         {/* Theme color for mobile browsers */}
         <meta name="theme-color" content="#fbbc04" />
