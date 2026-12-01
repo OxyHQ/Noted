@@ -82,7 +82,12 @@ export function LabelAssignDialog({
 
         <ScrollView className="max-h-72">
           {allLabels.length === 0 ? (
-            <EmptyState sticker="labels" title={t('notes.noLabels')} />
+            <EmptyState
+              compact
+              sticker="labels"
+              title={t('notes.noLabels')}
+              subtitle={t('emptyStates.createLabelHere')}
+            />
           ) : (
             allLabels.map((label) => {
               const isAssigned = assignedSet.has(label.id);

@@ -20,16 +20,18 @@ const SIZE = 120;
  */
 export const EmptyStateSticker = memo(function EmptyStateSticker({
   name,
+  size = SIZE,
 }: {
   name: EmptyStateStickerName;
+  size?: number;
 }) {
   const { data: sticker } = useSticker(EMPTY_STATE_STICKERS[name]);
-  if (!sticker) return <View style={{ width: SIZE, height: SIZE }} />;
+  if (!sticker) return <View style={{ width: size, height: size }} />;
   return (
     <Sticker
       animation={sticker.animation.url}
       fallback={sticker.fallback.url}
-      size={SIZE}
+      size={size}
       decorative
     />
   );

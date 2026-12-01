@@ -34,7 +34,7 @@
         "@oxy.so/bloom-editor": "0.8.0",
         "@oxy.so/bloom-text": "^0.1.7",
         "@oxy.so/core": "7.52.0",
-        "@oxy.so/nilo-contracts": "0.4.0",
+        "@oxy.so/nilo-contracts": "0.4.1",
         "@oxy.so/services": "14.21.0",
         "@oxy.so/stickers": "0.2.3",
         "@react-native-async-storage/async-storage": "^2.2.0",
@@ -653,7 +653,7 @@
 
     "@oxy.so/doctor": ["@oxy.so/doctor@1.7.0", "", { "dependencies": { "semver": "^7.7.4" }, "bin": { "oxy-doctor": "src/cli.mjs", "oxy-doctor-i18n": "src/i18n-cli.mjs", "oxy-emulator-preflight": "src/emulator-preflight.mjs", "oxy-doctor-expo-android": "src/expo-android.mjs" } }, "sha512-g/xbx4YK59fOWqsJw2CyZSMR/NQyzi8vASxHTUNnIx5TVA762R+33PKqazeUeRB+DudcnLEKnIFDcs4EsImwhg=="],
 
-    "@oxy.so/nilo-contracts": ["@oxy.so/nilo-contracts@0.4.0", "", { "dependencies": { "zod": "^4.6.7" }, "peerDependencies": { "@oxy.so/bloom-editor": ">=0.7.1 <0.8.0", "@oxy.so/bloom-text": ">=0.1.1 <0.2.0" }, "optionalPeers": ["@oxy.so/bloom-editor", "@oxy.so/bloom-text"] }, "sha512-8+WghGB+MzTYTxTr/U9tnzJBjosA/bBeTgHK3M8EW6L1UL0PY59X8nEJF/zTyF+IXvTkAu4FSUNERYtBopUBDg=="],
+    "@oxy.so/nilo-contracts": ["@oxy.so/nilo-contracts@0.4.1", "", { "dependencies": { "zod": "^4.6.7" }, "peerDependencies": { "@oxy.so/bloom-editor": ">=0.7.1 <0.10.0", "@oxy.so/bloom-text": ">=0.1.1 <0.2.0" }, "optionalPeers": ["@oxy.so/bloom-editor", "@oxy.so/bloom-text"] }, "sha512-oJs2Ph5hcdOode/g/u/2CVgGAitnQLGqeLCvuqlwAOXgCj1c9bJcEkuEDj7iP8337jnsWWTsY8mjRwKA9b45WA=="],
 
     "@oxy.so/protocol": ["@oxy.so/protocol@1.11.1", "", { "dependencies": { "@noble/curves": "^2.4.0", "@oxy.so/contracts": "^7.0.0" }, "peerDependencies": { "@react-native-async-storage/async-storage": "<4.0.0", "expo-crypto": "<59.0.0", "expo-modules-core": "<59.0.0", "expo-secure-store": "<59.0.0", "express": "^4.18.0 || ^5.0.0" }, "optionalPeers": ["@react-native-async-storage/async-storage", "expo-crypto", "expo-secure-store", "express"] }, "sha512-x1rVo+EJjQnnvQ5bRlPAovIqP2YkPGEeNQRWfHIxvu9RViBSSRW3C+03W4Yhcm3S9XsJvunvzm5yO5LmqRE91w=="],
 

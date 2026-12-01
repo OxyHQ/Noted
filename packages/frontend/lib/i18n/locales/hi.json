@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "ट्रांसक्रिप्ट अभी उपलब्ध नहीं है",
+    "transcriptBody": "उपलब्ध होने पर ट्रांसक्रिप्ट का पाठ यहाँ दिखाई देगा।",
+    "trySearch": "कोई दूसरा शब्द आज़माएँ या खोज साफ़ करें।",
+    "linkReadFailed": "लिंक करने के लिए नोट लोड नहीं हो सके",
+    "linkReadFailedBody": "अपने नोट फिर से लोड करने के लिए यह डायलॉग बंद करके दोबारा खोलें।",
+    "linkNoNotes": "लिंक करने के लिए अभी कोई नोट नहीं है",
+    "linkNoNotesBody": "किसी दूसरे नोट को शीर्षक दें ताकि आप उसे यहाँ लिंक कर सकें।",
+    "historyErrorBody": "अपना कनेक्शन जाँचें और संस्करण इतिहास फिर से लोड करें।",
+    "createLabelHere": "पहला लेबल बनाने के लिए ऊपर नाम डालें।",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

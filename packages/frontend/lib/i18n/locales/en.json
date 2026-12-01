@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "No transcript yet",
+    "transcriptBody": "Transcript lines will appear here when they’re available.",
+    "trySearch": "Try another word or clear the search.",
+    "linkReadFailed": "Couldn’t load notes to link",
+    "linkReadFailedBody": "Close this dialog and open it again to reload your notes.",
+    "linkNoNotes": "No notes to link yet",
+    "linkNoNotesBody": "Give another note a title so you can link to it here.",
+    "historyErrorBody": "Check your connection and try loading version history again.",
+    "createLabelHere": "Enter a name above to create the first label.",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

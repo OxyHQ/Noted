@@ -8,19 +8,22 @@ export function EmptyState({
   title,
   subtitle,
   action,
+  compact,
 }: {
   sticker: EmptyStateStickerName;
   title: string;
   subtitle?: string;
   action?: { label: string; onPress: () => void };
+  compact?: boolean;
 }) {
   return (
     <BloomEmptyState
-      illustration={<EmptyStateSticker name={sticker} />}
+      illustration={<EmptyStateSticker name={sticker} size={compact ? 76 : undefined} />}
       title={title}
       description={subtitle}
       action={action}
-      style={{ paddingVertical: 48, paddingHorizontal: 24 }}
+      variant={compact ? 'compact' : 'comfortable'}
+      style={compact ? undefined : { paddingVertical: 48, paddingHorizontal: 24 }}
     />
   );
 }

@@ -707,11 +707,12 @@ export function upsertSegments(
 export function useCaptureTranscript(captureId: string | undefined): {
   data: TranscriptSegment[];
   isLoading: boolean;
+  error: string | null;
 } {
-  const { data, isLoading } = useLiveQuery<TranscriptSegmentRow, TranscriptSegment[]>({
+  const { data, isLoading, error } = useLiveQuery<TranscriptSegmentRow, TranscriptSegment[]>({
     sql: SEGMENTS_BY_CAPTURE_SQL,
     params: [captureId ?? ''],
     mapRows: rowsToSegments,
   });
-  return { data, isLoading };
+  return { data, isLoading, error };
 }

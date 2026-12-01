@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {
+    "transcriptTitle": "文字起こしはまだありません",
+    "transcriptBody": "文字起こしができると、ここに表示されます。",
+    "trySearch": "別の言葉で検索するか、検索欄をクリアしてください。",
+    "linkReadFailed": "リンク先のノートを読み込めませんでした",
+    "linkReadFailedBody": "この画面を閉じて開き直すと、ノートを再読み込みできます。",
+    "linkNoNotes": "リンクできるノートはまだありません",
+    "linkNoNotesBody": "別のノートにタイトルを付けると、ここからリンクできます。",
+    "historyErrorBody": "接続を確認して、変更履歴をもう一度読み込んでください。",
+    "createLabelHere": "上の欄に名前を入力して、最初のラベルを作成してください。",
     "storeErrorTitle": "Your notes could not be opened",
     "storeErrorSubtitle": "Your local notes have been preserved. Try opening them again. If the problem continues, check that this browser allows site storage.",
     "retry": "Try again",

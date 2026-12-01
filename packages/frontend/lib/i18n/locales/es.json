@@ -1316,6 +1316,15 @@
     "reservationsUnknown": "La cuota reservada no está disponible. No se puede calcular el espacio disponible para cargas."
   },
   "emptyStates": {
+    "transcriptTitle": "Todavía no hay transcripción",
+    "transcriptBody": "Aquí aparecerá el texto de la transcripción cuando esté disponible.",
+    "trySearch": "Prueba con otra palabra o borra la búsqueda.",
+    "linkReadFailed": "No se pudieron cargar las notas para enlazar",
+    "linkReadFailedBody": "Cierra este diálogo y vuelve a abrirlo para cargar las notas de nuevo.",
+    "linkNoNotes": "Todavía no hay notas que puedas enlazar",
+    "linkNoNotesBody": "Pon un título a otra nota para poder enlazarla aquí.",
+    "historyErrorBody": "Comprueba tu conexión y vuelve a cargar el historial de versiones.",
+    "createLabelHere": "Escribe un nombre arriba para crear tu primera etiqueta.",
     "storeErrorTitle": "No se pudieron abrir tus notas",
     "storeErrorSubtitle": "Tus notas locales se han conservado. Intenta abrirlas de nuevo. Si el problema continúa, comprueba que el navegador permite almacenar datos de este sitio.",
     "retry": "Reintentar",
