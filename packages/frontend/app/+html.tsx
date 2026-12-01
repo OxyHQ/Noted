@@ -34,13 +34,13 @@ export default function Root({ children }: PropsWithChildren) {
           property="og:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta property="og:image" content="https://noted.oxy.so/og-image-editorial.jpg" />
+        <meta property="og:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=2" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="Two people arrange and write notes on the large blue and cream Noted logo."
+          content="The orange Noted symbol rises from an open sketchbook on a blue desk."
         />
 
         {/* Twitter Card Meta Tags */}
@@ -51,10 +51,10 @@ export default function Root({ children }: PropsWithChildren) {
           name="twitter:description"
           content="Capture notes, lists and meetings with Noted by Oxy. Keep your notes on your device and transcribe recordings locally."
         />
-        <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg" />
+        <meta name="twitter:image" content="https://noted.oxy.so/og-image-editorial.jpg?v=2" />
         <meta
           name="twitter:image:alt"
-          content="Two people arrange and write notes on the large blue and cream Noted logo."
+          content="The orange Noted symbol rises from an open sketchbook on a blue desk."
         />
 
         {/* Theme color for mobile browsers */}
