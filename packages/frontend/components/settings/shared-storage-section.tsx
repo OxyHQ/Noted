@@ -49,6 +49,7 @@ export function SharedStorageSection() {
           <Text>
             {t('sharedStorage.usage', { used: usage.data.usedGB, limit: usage.data.limitGB })}
           </Text>
+          {usage.data.overQuota && <Text>{t('sharedStorage.overQuota')}</Text>}
           {usage.data.configured &&
             (usage.data.availableGB === null ? (
               <Text className="text-sm text-muted-foreground">

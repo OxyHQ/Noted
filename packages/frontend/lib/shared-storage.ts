@@ -42,6 +42,7 @@ export function displayStorageUsage(usage: SharedStorageUsage): {
   heldGB: string | null;
   availableGB: string | null;
   hasHolds: boolean;
+  overQuota: boolean;
 } {
   if (
     ![usage.totalUsedBytes, usage.totalLimitBytes].every((n) => Number.isSafeInteger(n) && n >= 0)
@@ -71,6 +72,8 @@ export function displayStorageUsage(usage: SharedStorageUsage): {
     heldGB: held === null ? null : formatGB(held),
     availableGB: available === null ? null : formatGB(available),
     hasHolds: held !== null && held > 0n,
+    // Display only: Oxy admits or refuses uploads. A downgrade keeps files readable.
+    overQuota: (reserved ?? used) > limit,
   };
 }
 
