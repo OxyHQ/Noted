@@ -1313,6 +1313,7 @@
     "refresh": "Refresh storage",
     "quotaUsage": "%{reserved} GB counted against quota; %{available} GB available for admission",
     "holds": "%{held} GB also held by trash, pending uploads or cleanup. Space remains reserved until Oxy releases it.",
+    "overQuota": "This account is over its Oxy storage limit. Your notes and existing files stay available; Oxy may block new uploads until space is freed or the limit grows.",
     "reservationsUnknown": "Reserved quota is unavailable. Available upload space cannot be calculated."
   },
   "emptyStates": {

@@ -1313,6 +1313,7 @@
     "refresh": "Actualizar almacenamiento",
     "quotaUsage": "%{reserved} GB contados en la cuota; %{available} GB disponibles para admisión",
     "holds": "%{held} GB también retenidos por la papelera, cargas pendientes o limpieza. El espacio sigue reservado hasta que Oxy lo libere.",
+    "overQuota": "Esta cuenta supera su límite de almacenamiento de Oxy. Tus notas y archivos existentes siguen disponibles; Oxy puede bloquear nuevas cargas hasta que se libere espacio o aumente el límite.",
     "reservationsUnknown": "La cuota reservada no está disponible. No se puede calcular el espacio disponible para cargas."
   },
   "emptyStates": {

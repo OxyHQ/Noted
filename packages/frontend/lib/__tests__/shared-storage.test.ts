@@ -47,6 +47,35 @@ describe('Oxy attachment storage ownership', () => {
       ).toBe(false);
     }
   });
+  it('flags an account above its limit after a downgrade, without hiding the numbers', () => {
+    const over = displayStorageUsage({
+      totalUsedBytes: 30_000_000_000,
+      totalLimitBytes: 20_000_000_000,
+      quotaEnforcement: 'metadata_admission',
+    });
+    expect(over.overQuota).toBe(true);
+    expect(over.usedGB).toBe('30');
+    expect(over.limitGB).toBe('20');
+    // Held space counts toward the quota, so it can put an account over too.
+    expect(
+      displayStorageUsage({
+        totalUsedBytes: 19_000_000_000,
+        totalLimitBytes: 20_000_000_000,
+        quotaEnforcement: 'metadata_admission',
+        reservedBytes: '21000000000',
+      }).overQuota,
+    ).toBe(true);
+  });
+  it('is not over quota at or below the limit, or when the limit is raised', () => {
+    for (const totalUsedBytes of [0, 19_999_999_999, 20_000_000_000])
+      expect(
+        displayStorageUsage({ totalUsedBytes, totalLimitBytes: 20_000_000_000 }).overQuota,
+      ).toBe(false);
+    expect(
+      displayStorageUsage({ totalUsedBytes: 30_000_000_000, totalLimitBytes: 100_000_000_000 })
+        .overQuota,
+    ).toBe(false);
+  });
   it('rejects malformed usage instead of inventing a quota', () => {
     for (const totalLimitBytes of [-1, NaN, Infinity, 1.5])
       expect(() => displayStorageUsage({ totalUsedBytes: 0, totalLimitBytes })).toThrow();
