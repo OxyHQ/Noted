@@ -47,7 +47,7 @@ bun run android      # native build, Android
 
 Tests are `bun run test` inside `packages/frontend`; `bun run lint` at the root.
 
-In development the app talks to a local Nilo API on port 4001 of the host it was opened from; `EXPO_PUBLIC_API_URL` overrides it (`packages/frontend/lib/config.ts`).
+In development the app talks to a local Nilo API on port 4001 of the host it was opened from, and release builds use `https://api.nilo.so`. Neither is an environment variable (`packages/frontend/lib/config.ts`); the app needs none.
 
 ## AI boundary
 

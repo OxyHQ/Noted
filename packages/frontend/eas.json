@@ -19,11 +19,6 @@
       },
       "distribution": "internal"
     },
-    "production": {
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.nilo.so",
-        "EXPO_PUBLIC_OXY_API_URL": "https://api.oxy.so"
-      }
-    }
+    "production": {}
   }
 }

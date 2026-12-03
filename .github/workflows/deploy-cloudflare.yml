@@ -43,11 +43,8 @@ jobs:
         env:
           NODE_OPTIONS: '--max-old-space-size=4096'
           NODE_ENV: production
-          # Public, compile-time Expo env. EXPO_PUBLIC_OXY_CLIENT_ID is the
-          # registered Oxy RP client id; the API URL points at Nilo, Noted's server.
-          EXPO_PUBLIC_OXY_CLIENT_ID: ${{ vars.EXPO_PUBLIC_OXY_CLIENT_ID }}
-          EXPO_PUBLIC_OXY_API_URL: ${{ vars.EXPO_PUBLIC_OXY_API_URL || 'https://api.oxy.so' }}
-          EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL || 'https://api.nilo.so' }}
+          # No other build input: the API addresses and the Oxy client id are
+          # constants in the code (`lib/config.ts`, `lib/oxy.ts`, `lib/oxy-client-id.ts`).
       # THE POINT OF THE WORKER, asserted before it is deployed. Both lines this
       # checks are one-line, entirely silent regressions: without
       # `workers_dev = false` a second complete copy of Noted appears on a
