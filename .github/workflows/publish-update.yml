@@ -12,8 +12,9 @@
 # refuses any event but `push` and `workflow_dispatch`.
 #
 # OXY_CLIENT_ID is the app's PUBLIC client id (`oxy_dk_…`, not a secret), the
-# same one `withOxyUpdates` puts in the manifest URL. The export uses the same
-# build env as the native release: eas.json's `production` profile `env`.
+# same one `withOxyUpdates` puts in the manifest URL (a test pins the two to
+# `lib/oxy-client-id.ts`). The export needs no other build input: the API
+# addresses are constants in the code, as in the native release.
 
 name: Publish OTA update
 
@@ -42,7 +43,6 @@ jobs:
     timeout-minutes: 30
     env:
       OXY_CLIENT_ID: oxy_dk_6850133a8633e1941722ad912766db4c60985f1102eaf658
-      APP_DIR: packages/frontend
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,38 +57,13 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile --minimum-release-age=0
 
-      # The env the native build uses (oxy's android-release.yml): the eas.json
-      # `production` profile's `env`, following `extends`, plus
-      # NODE_ENV=production. Public build-time config only (EXPO_PUBLIC_*).
-      - name: Build environment from eas.json
-        run: |
-          node - <<'JS' >> "$GITHUB_ENV"
-          const { readFileSync } = require('node:fs');
-          const { join } = require('node:path');
-          const eas = JSON.parse(readFileSync(join(process.env.APP_DIR, 'eas.json'), 'utf8'));
-          const resolve = (name, seen = new Set()) => {
-            const profile = eas.build?.[name];
-            if (!profile) throw new Error(`eas.json has no build profile "${name}"`);
-            if (seen.has(name)) throw new Error(`eas.json profile "${name}" extends itself`);
-            seen.add(name);
-            const base = profile.extends ? resolve(profile.extends, seen) : {};
-            return { ...base, ...profile.env };
-          };
-          for (const [key, value] of Object.entries(resolve('production'))) {
-            if (!/^[A-Z_][A-Z0-9_]*$/.test(key) || /[\r\n]/.test(String(value))) {
-              throw new Error(`eas.json env ${key} cannot be exported`);
-            }
-            console.log(`${key}=${value}`);
-          }
-          console.log('NODE_ENV=production');
-          JS
-
       - name: Publish with oxy-ship
         working-directory: packages/frontend
         env:
           OXY_SHIP_CLIENT_ID: ${{ env.OXY_CLIENT_ID }}
           OXY_API_URL: https://api.oxy.so
           SHIP_MESSAGE: ${{ github.event.head_commit.message || format('Manual publish of {0}', github.sha) }}
+          NODE_ENV: production
           NODE_OPTIONS: '--max-old-space-size=4096'
         # The update's message is the commit's subject line: Oxy Updates caps a
         # message at 500 characters, and a squash commit's body runs past it.

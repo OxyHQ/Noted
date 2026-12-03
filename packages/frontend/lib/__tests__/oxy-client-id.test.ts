@@ -1,49 +1,39 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
 
-const DEFAULT_CLIENT_ID = 'oxy_dk_6850133a8633e1941722ad912766db4c60985f1102eaf658';
+import { OXY_CLIENT_ID } from '@/lib/oxy-client-id';
 
-/** Re-import the module with a given env, since it reads `process.env` at load. */
-async function loadClientId(value: string | undefined): Promise<string> {
-  vi.resetModules();
-  if (value === undefined) {
-    delete process.env.EXPO_PUBLIC_OXY_CLIENT_ID;
-  } else {
-    process.env.EXPO_PUBLIC_OXY_CLIENT_ID = value;
-  }
-  const { OXY_CLIENT_ID } = await import('@/lib/oxy-client-id');
-  return OXY_CLIENT_ID;
-}
-
-afterEach(() => {
-  delete process.env.EXPO_PUBLIC_OXY_CLIENT_ID;
-});
+const root = resolve(import.meta.dirname, '../../../..');
+const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
 
 describe('OXY_CLIENT_ID', () => {
-  it('uses the registered client id when nothing overrides it', async () => {
-    expect(await loadClientId(undefined)).toBe(DEFAULT_CLIENT_ID);
+  it('is an Oxy application public key', () => {
+    expect(OXY_CLIENT_ID).toMatch(/^oxy_dk_[0-9a-f]{48}$/);
   });
 
-  it('honours a real override', async () => {
-    expect(await loadClientId('oxy_dk_something_else')).toBe('oxy_dk_something_else');
+  // It is a constant, not configuration: the build that read it from a
+  // repository variable shipped without it once, and every sign-in answered
+  // "missing clientId".
+  it('is not read from the environment', () => {
+    expect(read('packages/frontend/lib/oxy-client-id.ts')).not.toMatch(/process\.env/);
   });
 
-  // The case that took sign-in down. `deploy-cloudflare.yml` passes
-  // `${{ vars.EXPO_PUBLIC_OXY_CLIENT_ID }}`, and GitHub substitutes an EMPTY
-  // STRING for a variable that does not exist — which `??` accepts, because it
-  // only falls back on null/undefined. The live bundle shipped with no client id
-  // and every sign-in answered "missing clientId".
-  it('falls back when the variable is present but empty', async () => {
-    expect(await loadClientId('')).toBe(DEFAULT_CLIENT_ID);
+  // The two files that cannot import the module carry their own copy; a copy
+  // that drifts would put the OTA manifest and the app on different clients.
+  it('is the client id the Oxy Updates plugin in app.json writes into the manifest', () => {
+    const app = JSON.parse(read('packages/frontend/app.json')) as {
+      expo: { plugins: unknown[] };
+    };
+    const plugin = app.expo.plugins.find(
+      (entry): entry is [string, { clientId: string }] =>
+        Array.isArray(entry) && entry[0] === '@oxy.so/app-preset/plugin/withOxyUpdates',
+    );
+    expect(plugin?.[1].clientId).toBe(OXY_CLIENT_ID);
   });
 
-  it('falls back when the variable is only whitespace', async () => {
-    expect(await loadClientId('   ')).toBe(DEFAULT_CLIENT_ID);
-  });
-
-  it('never resolves to something unusable', async () => {
-    for (const value of [undefined, '', '  ', '\n']) {
-      const clientId = await loadClientId(value);
-      expect(clientId.trim().length).toBeGreaterThan(0);
-    }
+  it('is the client id publish-update.yml publishes OTA updates with', () => {
+    const workflow = read('.github/workflows/publish-update.yml');
+    expect(workflow).toMatch(new RegExp(`^\\s+OXY_CLIENT_ID: ${OXY_CLIENT_ID}$`, 'm'));
   });
 });

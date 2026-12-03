@@ -12,16 +12,15 @@ Noted was started from the Clarity codebase, a different product. The READMEs an
 
 - **Bun.** The package manager for every Oxy repository, never npm or yarn. The pinned version is `packageManager` in the root `package.json`, and CI installs that exact version.
 - **Node.js 24.20.0 or newer**, for the Expo frontend tooling.
-- **A Nilo API**, to sync. In development the app talks to port 4001 of the host it was opened from (run Nilo's API locally), or set `EXPO_PUBLIC_API_URL`. The test suite needs nothing running.
+- **A Nilo API**, to sync. In development the app talks to port 4001 of the host it was opened from (run Nilo's API locally). The test suite needs nothing running.
 
 ## Setup
 
 ```bash
 git clone https://github.com/OxyHQ/Noted.git && cd Noted
 bun install
-cp packages/frontend/.env.example packages/frontend/.env   # optional overrides
-bun run dev                                                # the Expo app
-bun run dev:frontend                                       # the same, with --clear --tunnel
+bun run dev                  # the Expo app; no environment variable is needed
+bun run dev:frontend         # the same, with --clear --tunnel
 ```
 
 ## Layout

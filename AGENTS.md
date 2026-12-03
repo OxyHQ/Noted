@@ -56,7 +56,7 @@ Follow the [Oxy contribution guide](https://github.com/OxyHQ/.github/blob/main/C
 
 ## Secrets
 
-Local overrides go in `packages/frontend/.env` (copy `.env.example`); never print or commit values. Deploy and signing secrets live in GitHub Actions secrets.
+Noted needs no environment variable to build or run: server addresses and the Oxy client id are code constants, and `packages/frontend/.env.example` lists the one optional switch (`APP_VARIANT`). Do not add a variable for a value that is the same in every build; only a real secret or an address that differs per environment and cannot be derived qualifies. Deploy secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in GitHub Actions secrets; never print or commit values.
 
 ## Links
 
