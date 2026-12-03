@@ -69,12 +69,7 @@ vi.mock('expo-router', () => ({
   }),
   usePreventRemove: () => () => {},
 }));
-vi.mock('@oxy.so/bloom/button', async () => {
-  const { createElement } = await import('react');
-  return {
-    Button: 'Button',
-  };
-});
+vi.mock('@oxy.so/bloom/button', () => ({ Button: 'Button' }));
 vi.mock('@oxy.so/bloom/dialog', () => ({ Dialog: 'Dialog' }));
 vi.mock('@oxy.so/bloom/page-header', () => ({ PageHeader: 'PageHeader' }));
 vi.mock('@oxy.so/bloom/screen', () => ({ Screen: 'Screen' }));
