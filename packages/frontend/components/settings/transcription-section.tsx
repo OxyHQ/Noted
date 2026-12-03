@@ -4,7 +4,7 @@ import { Check, Download, Trash2 } from 'lucide-react-native';
 import { Text } from '@oxy.so/bloom/typography';
 import { Button } from '@oxy.so/bloom/button';
 import { Switch } from '@oxy.so/bloom/switch';
-import { SettingsCard, SettingsRow } from '@oxy.so/bloom/settings-modal';
+import { GroupedSection, GroupedSectionItem } from '@oxy.so/bloom/grouped-section';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useColorScheme } from '@/lib/useColorScheme';
 import { hasDownloadableModels } from '@/lib/capture/support';
@@ -244,18 +244,22 @@ export function TranscriptionSection() {
 
       {/* No live mode on desktop yet (the sidecar is not resident), and no local language model. */}
       {!isDesktop() && (
-        <SettingsCard>
-          <SettingsRow
-            label={t('transcription.live.label')}
+        <GroupedSection style={{ marginBottom: 0 }}>
+          <GroupedSectionItem
+            title={t('transcription.live.label')}
             description={t('transcription.live.note')}
-          >
-            <Switch
-              checked={live}
-              accessibilityLabel={t('transcription.live.label')}
-              onCheckedChange={(value) => void writeSetting(SETTING_KEYS.liveNotes, value)}
-            />
-          </SettingsRow>
-        </SettingsCard>
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <Switch
+                checked={live}
+                accessibilityLabel={t('transcription.live.label')}
+                onCheckedChange={(value) => void writeSetting(SETTING_KEYS.liveNotes, value)}
+              />
+            }
+          />
+        </GroupedSection>
       )}
 
       <LanguageRow />

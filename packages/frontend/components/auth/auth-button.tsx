@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { cn } from '@/lib/utils';
 
 export interface AuthButtonProps extends ButtonProps {
   isLoading?: boolean;
@@ -10,11 +9,11 @@ export interface AuthButtonProps extends ButtonProps {
 }
 
 const AuthButton = React.forwardRef<React.ElementRef<typeof Button>, AuthButtonProps>(
-  ({ className, isLoading, loadingText, children, ...props }, ref) => {
+  ({ style, isLoading, loadingText, children, ...props }, ref) => {
     return (
       <Button
         ref={ref}
-        className={cn('h-12 rounded-full', className)}
+        style={[{ height: 48, alignSelf: 'stretch' }, style]}
         isLoading={isLoading}
         {...props}
       >

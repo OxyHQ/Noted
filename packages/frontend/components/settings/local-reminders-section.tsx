@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { SettingsCard, SettingsRow } from '@oxy.so/bloom/settings-modal';
+import { GroupedSection, GroupedSectionItem } from '@oxy.so/bloom/grouped-section';
 import { Switch } from '@oxy.so/bloom/switch';
 import { toast } from '@oxy.so/bloom/toast';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -32,17 +32,21 @@ export function LocalRemindersRow() {
   };
 
   return (
-    <SettingsCard>
-      <SettingsRow
-        label={t('settings.localReminders.title')}
+    <GroupedSection style={{ marginBottom: 0 }}>
+      <GroupedSectionItem
+        title={t('settings.localReminders.title')}
         description={t('settings.localReminders.description')}
-      >
-        <Switch
-          checked={enabled}
-          accessibilityLabel={t('settings.localReminders.title')}
-          onCheckedChange={(value) => void change(value)}
-        />
-      </SettingsRow>
-    </SettingsCard>
+        titleNumberOfLines={0}
+        descriptionLines={0}
+        wrapControl
+        rightElement={
+          <Switch
+            checked={enabled}
+            accessibilityLabel={t('settings.localReminders.title')}
+            onCheckedChange={(value) => void change(value)}
+          />
+        }
+      />
+    </GroupedSection>
   );
 }

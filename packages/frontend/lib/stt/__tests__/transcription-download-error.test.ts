@@ -30,9 +30,9 @@ vi.mock('lucide-react-native', () => ({ Check: 'Check', Download: 'Download', Tr
 vi.mock('@oxy.so/bloom/typography', () => ({ Text: 'Text' }));
 vi.mock('@oxy.so/bloom/button', () => ({ Button: 'Button' }));
 vi.mock('@oxy.so/bloom/switch', () => ({ Switch: 'Switch' }));
-vi.mock('@oxy.so/bloom/settings-modal', () => ({
-  SettingsCard: 'SettingsCard',
-  SettingsRow: 'SettingsRow',
+vi.mock('@oxy.so/bloom/grouped-section', () => ({
+  GroupedSection: 'GroupedSection',
+  GroupedSectionItem: 'GroupedSectionItem',
 }));
 vi.mock('@/hooks/useTranslation', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/lib/useColorScheme', () => ({

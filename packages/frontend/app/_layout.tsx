@@ -3,6 +3,7 @@ import { useFonts } from 'expo-font';
 import { Navigator, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { Fragment, useCallback, useEffect, useMemo } from 'react';
+import { TermsNoticeBanner } from '@oxy.so/services';
 import { OxyProvider, useAccountColor, useOxy } from '@oxy.so/services/ui/client';
 import { BloomProvider } from '@oxy.so/bloom/provider';
 import { expoRouterScrollAdapter } from '@oxy.so/bloom/scroll/expo-router';
@@ -12,6 +13,7 @@ import { ImageResolverProvider } from '@oxy.so/bloom/image-resolver';
 import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { createStickersClient } from '@oxy.so/stickers';
 import { StickersProvider } from '@oxy.so/stickers/react';
@@ -93,6 +95,13 @@ function WebRoutes() {
       ))}
     </NavigationContent>
   );
+}
+
+/** Oxy's advance notice of a terms change. It sits above every screen, so on a
+ * device it clears the status bar itself; the banner draws nothing otherwise. */
+function TermsNotice() {
+  const { top } = useSafeAreaInsets();
+  return <TermsNoticeBanner style={{ margin: 8, marginTop: top + 8 }} />;
 }
 
 function AppContent() {
@@ -192,6 +201,7 @@ function RootLayout() {
             onError: handleLanguageError,
           }}
         >
+          <TermsNotice />
           <AppContent />
         </OxyProvider>
       </BloomProvider>

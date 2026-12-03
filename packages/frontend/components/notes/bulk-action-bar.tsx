@@ -1,5 +1,4 @@
 import { Button } from '@oxy.so/bloom/button';
-import { ButtonGroup } from '@oxy.so/bloom/button-group';
 import { PageHeader } from '@oxy.so/bloom/page-header';
 import { RiCloseLine } from '@oxy.so/bloom/icons/RiCloseLine';
 import { RiPushpinLine } from '@oxy.so/bloom/icons/RiPushpinLine';
@@ -32,17 +31,17 @@ export function BulkActionBar({
       safeArea={false}
       title={String(count)}
       leading={
-        <ButtonGroup>
+        <Button.Group>
           <Button
             iconOnly
             icon={RiCloseLine}
             accessibilityLabel={t('common.cancel')}
             onPress={onClose}
           />
-        </ButtonGroup>
+        </Button.Group>
       }
       actions={
-        <ButtonGroup>
+        <Button.Group>
           <Button
             iconOnly
             icon={RiPushpinLine}
@@ -68,7 +67,7 @@ export function BulkActionBar({
             accessibilityLabel={t('common.delete')}
             onPress={onDelete}
           />
-        </ButtonGroup>
+        </Button.Group>
       }
     />
   );

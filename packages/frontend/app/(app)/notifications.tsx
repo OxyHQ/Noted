@@ -3,7 +3,6 @@ import { NotesContent } from '@/components/notes/notes-content';
 import { PageHeader } from '@oxy.so/bloom/page-header';
 import { AppShellMenuButton } from '@oxy.so/bloom/app-shell';
 import { Button } from '@oxy.so/bloom/button';
-import { ButtonGroup } from '@oxy.so/bloom/button-group';
 import { RiNotification3Line } from '@oxy.so/bloom/icons/RiNotification3Line';
 import { RiCheckDoubleLine } from '@oxy.so/bloom/icons/RiCheckDoubleLine';
 import { RiCloseLine } from '@oxy.so/bloom/icons/RiCloseLine';
@@ -135,7 +134,7 @@ export default function NotificationsScreen() {
           title={t('notifications.title')}
           leading={<AppShellMenuButton />}
           actions={
-            <ButtonGroup>
+            <Button.Group>
               {unreadCount > 0 && (
                 <Button
                   iconOnly
@@ -152,7 +151,7 @@ export default function NotificationsScreen() {
                 pressed={showSettings}
                 onPress={() => setShowSettings((shown) => !shown)}
               />
-            </ButtonGroup>
+            </Button.Group>
           }
         />
       }

@@ -1,7 +1,7 @@
 import { AppShellMenuButton } from '@oxy.so/bloom/app-shell';
 import { GemieAvatarIcon } from '@gemies/sdk/avatar';
 import { PageHeader } from '@oxy.so/bloom/page-header';
-import { ButtonGroup, ButtonGroupItem } from '@oxy.so/bloom/button-group';
+import { Button } from '@oxy.so/bloom/button';
 import { RiLayoutGridLine } from '@oxy.so/bloom/icons/RiLayoutGridLine';
 import { RiListView } from '@oxy.so/bloom/icons/RiListView';
 import { useOxy } from '@oxy.so/services/ui/client';
@@ -27,22 +27,22 @@ export function NotesHeader({ title }: NotesHeaderProps) {
       titleAlign="center"
       presentation="floating"
       actions={
-        <ButtonGroup>
+        <Button.Group>
           {isAuthenticated && (
-            <ButtonGroupItem
+            <Button
               iconOnly
               leadingIcon={GemieAvatarIcon}
               onPress={openAliaChat}
               accessibilityLabel={t('alia.askAlia')}
             />
           )}
-          <ButtonGroupItem
+          <Button
             iconOnly
             leadingIcon={viewMode === 'grid' ? RiListView : RiLayoutGridLine}
             onPress={toggleViewMode}
             accessibilityLabel={t(viewMode === 'grid' ? 'notes.listView' : 'notes.gridView')}
           />
-        </ButtonGroup>
+        </Button.Group>
       }
     />
   );

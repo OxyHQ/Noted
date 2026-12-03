@@ -1,11 +1,7 @@
 import { View } from 'react-native';
 import { Button } from '@oxy.so/bloom/button';
-import {
-  SettingsCard,
-  SettingsRow,
-  SettingsSection,
-  SettingsSelect,
-} from '@oxy.so/bloom/settings-modal';
+import { GroupedSection, GroupedSectionItem } from '@oxy.so/bloom/grouped-section';
+import { SettingsSection, SettingsSelect } from '@oxy.so/bloom/settings-modal';
 import { COLOR_PRESET_REGISTRY } from '@oxy.so/bloom/theme';
 import { toast } from '@oxy.so/bloom/toast';
 import { getNativeLanguageName } from '@oxy.so/core';
@@ -42,86 +38,116 @@ export function GeneralSection() {
   return (
     <View className="gap-6">
       <SettingsSection label={t('settings.sections.general')}>
-        <SettingsCard>
-          <SettingsRow label={t('settings.appLanguage.title')}>
-            <Button
-              appearance="outline"
-              size="sm"
-              onPress={() => afterClose(() => showBottomSheet?.('LanguageSelector'))}
-            >
-              {languages.map(getNativeLanguageName).join(', ')}
-            </Button>
-          </SettingsRow>
-          <SettingsRow label={t('settings.appearance.title')}>
-            <SettingsSelect
-              label={t('settings.appearance.title')}
-              value={mode}
-              onChange={setColorScheme}
-              items={modes}
-            />
-          </SettingsRow>
-          <SettingsRow label={t('settings.accentColor.title')}>
-            <SettingsSelect
-              label={t('settings.accentColor.title')}
-              value={colorValue}
-              onChange={(name) => {
-                saveColor(name).catch(() => toast.error(t('settings.accentColor.saveFailed')));
-              }}
-              items={colorOptions}
-            />
-          </SettingsRow>
-        </SettingsCard>
+        <GroupedSection style={{ marginBottom: 0 }}>
+          <GroupedSectionItem
+            title={t('settings.appLanguage.title')}
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <Button
+                appearance="outline"
+                size="sm"
+                onPress={() => afterClose(() => showBottomSheet?.('LanguageSelector'))}
+              >
+                {languages.map(getNativeLanguageName).join(', ')}
+              </Button>
+            }
+          />
+          <GroupedSectionItem
+            title={t('settings.appearance.title')}
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <SettingsSelect
+                label={t('settings.appearance.title')}
+                value={mode}
+                onChange={setColorScheme}
+                items={modes}
+              />
+            }
+          />
+          <GroupedSectionItem
+            title={t('settings.accentColor.title')}
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <SettingsSelect
+                label={t('settings.accentColor.title')}
+                value={colorValue}
+                onChange={(name) => {
+                  saveColor(name).catch(() => toast.error(t('settings.accentColor.saveFailed')));
+                }}
+                items={colorOptions}
+              />
+            }
+          />
+        </GroupedSection>
       </SettingsSection>
       <AppLockSection />
       <LocalRemindersRow />
       <SettingsSection label={t('settings.import.title')}>
-        <SettingsCard>
-          <SettingsRow
-            label={t('settings.import.title')}
+        <GroupedSection style={{ marginBottom: 0 }}>
+          <GroupedSectionItem
+            title={t('settings.import.title')}
             description={t('settings.import.description')}
-          >
-            <Button
-              appearance="outline"
-              size="sm"
-              disabled={importing}
-              onPress={() => {
-                void pickAndImport();
-              }}
-            >
-              {t('settings.import.button')}
-            </Button>
-          </SettingsRow>
-          <SettingsRow
-            label={t('settings.export.title')}
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <Button
+                appearance="outline"
+                size="sm"
+                disabled={importing}
+                onPress={() => {
+                  void pickAndImport();
+                }}
+              >
+                {t('settings.import.button')}
+              </Button>
+            }
+          />
+          <GroupedSectionItem
+            title={t('settings.export.title')}
             description={t('settings.export.description')}
-          >
-            <Button
-              appearance="outline"
-              size="sm"
-              disabled={exporting}
-              onPress={() => {
-                void exportAll();
-              }}
-            >
-              {t('settings.export.button')}
-            </Button>
-          </SettingsRow>
-          <SettingsRow
-            label={t('settings.export.markdownTitle')}
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <Button
+                appearance="outline"
+                size="sm"
+                disabled={exporting}
+                onPress={() => {
+                  void exportAll();
+                }}
+              >
+                {t('settings.export.button')}
+              </Button>
+            }
+          />
+          <GroupedSectionItem
+            title={t('settings.export.markdownTitle')}
             description={t('settings.export.markdownDescription')}
-          >
-            <Button
-              appearance="outline"
-              size="sm"
-              disabled={exportingZip}
-              onPress={() => {
-                void exportZip();
-              }}
-            >
-              {t('settings.export.markdownButton')}
-            </Button>
-          </SettingsRow>
-        </SettingsCard>
+            titleNumberOfLines={0}
+            descriptionLines={0}
+            wrapControl
+            rightElement={
+              <Button
+                appearance="outline"
+                size="sm"
+                disabled={exportingZip}
+                onPress={() => {
+                  void exportZip();
+                }}
+              >
+                {t('settings.export.markdownButton')}
+              </Button>
+            }
+          />
+        </GroupedSection>
       </SettingsSection>
     </View>
   );

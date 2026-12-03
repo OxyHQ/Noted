@@ -1,4 +1,4 @@
-import { Button, GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Card } from '@oxy.so/bloom/card';
 import { useHaptics, usePrefersReducedMotion } from '@oxy.so/bloom/hooks';
 import React from 'react';
@@ -208,7 +208,10 @@ export const NoteCard = React.memo(function NoteCard({
 
         {/* Top-right pin control */}
         {showPinControl && (
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
+            iconOnly
             onPress={(event) => {
               event.stopPropagation();
               haptic();
@@ -218,11 +221,12 @@ export const NoteCard = React.memo(function NoteCard({
             accessibilityLabel={note.pinned ? 'Unpin note' : 'Pin note'}
             pressed={note.pinned}
             size={28}
-            glyphSize={15}
+            iconSize={20}
+            color={colors.mutedForeground}
+            activeColor={colors.primary}
             style={{ position: 'absolute', right: 8, top: 8, zIndex: 10 }}
-          >
-            {(foreground) => <Pin size={20} color={foreground} />}
-          </GlyphButton>
+            renderLeadingIcon={({ size, color }) => <Pin size={size} color={color} />}
+          />
         )}
 
         {hasAttachments && (

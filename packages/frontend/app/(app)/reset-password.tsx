@@ -111,7 +111,7 @@ export default function ResetPasswordScreen() {
           disabled={loading || !password || !confirmPassword || !token}
           isLoading={loading}
           loadingText={t('resetPassword.resetting')}
-          className="mt-3"
+          style={{ marginTop: 12 }}
         >
           {t('resetPassword.resetButton')}
         </AuthButton>
