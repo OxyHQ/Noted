@@ -1,6 +1,7 @@
 import * as LocalAuthentication from 'expo-local-authentication';
 import { Platform } from 'react-native';
-import { SettingsCard, SettingsRow, SettingsSection } from '@oxy.so/bloom/settings-modal';
+import { GroupedSection, GroupedSectionItem } from '@oxy.so/bloom/grouped-section';
+import { SettingsSection } from '@oxy.so/bloom/settings-modal';
 import { Switch } from '@oxy.so/bloom/switch';
 import { useTranslation } from '@/hooks/useTranslation';
 import { SETTING_KEYS, readSetting, useSettings, writeSetting } from '@/lib/db/settings-repo';
@@ -40,23 +41,27 @@ export function AppLockSection() {
 
   return (
     <SettingsSection label={t('lock.section')}>
-      <SettingsCard>
-        <SettingsRow
-          label={t('lock.settingTitle')}
+      <GroupedSection style={{ marginBottom: 0 }}>
+        <GroupedSectionItem
+          title={t('lock.settingTitle')}
           description={
             canAuthenticate === false && !enabled
               ? t('lock.settingUnavailable')
               : t('lock.settingDescription')
           }
-        >
-          <Switch
-            checked={enabled}
-            disabled={canAuthenticate !== true && !enabled}
-            accessibilityLabel={t('lock.settingTitle')}
-            onCheckedChange={(value) => void change(value)}
-          />
-        </SettingsRow>
-      </SettingsCard>
+          titleNumberOfLines={0}
+          descriptionLines={0}
+          wrapControl
+          rightElement={
+            <Switch
+              checked={enabled}
+              disabled={canAuthenticate !== true && !enabled}
+              accessibilityLabel={t('lock.settingTitle')}
+              onCheckedChange={(value) => void change(value)}
+            />
+          }
+        />
+      </GroupedSection>
     </SettingsSection>
   );
 }

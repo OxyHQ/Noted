@@ -1,6 +1,6 @@
 import React from 'react';
 import { LabelChip } from './label-color';
-import { GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Checkbox } from '@oxy.so/bloom/checkbox';
 import { TextFieldInput } from '@oxy.so/bloom/text-field';
 import { EmptyState } from '@/components/empty-state';
@@ -68,15 +68,18 @@ export function LabelAssignDialog({
             returnKeyType="done"
           />
           {draft.trim().length > 0 && (
-            <GlyphButton
+            <Button
+              appearance="plain"
+              tone="neutral"
+              iconOnly
               disabled={createLabel.isPending}
               onPress={handleCreate}
               accessibilityLabel={t('common.create')}
               color={colors.primary}
               size={36}
-            >
-              {(foreground) => <Plus size={20} color={foreground} />}
-            </GlyphButton>
+              iconSize={20}
+              renderLeadingIcon={({ size, color }) => <Plus size={size} color={color} />}
+            />
           )}
         </View>
 

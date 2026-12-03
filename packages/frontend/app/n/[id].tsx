@@ -1,4 +1,4 @@
-import { Button, GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Dialog } from '@oxy.so/bloom/dialog';
 import { PageHeader } from '@oxy.so/bloom/page-header';
 import { TextFieldInput } from '@oxy.so/bloom/text-field';
@@ -858,16 +858,21 @@ function IconButton({
   onPress: () => void;
   active?: boolean;
 }) {
+  const { colors } = useColorScheme();
   return (
-    <GlyphButton
+    <Button
+      appearance="plain"
+      tone="neutral"
+      iconOnly
       onPress={onPress}
       accessibilityLabel={label}
       pressed={active}
       size={40}
-      glyphSize={20}
-    >
-      {(foreground) => <Icon size={20} color={foreground} />}
-    </GlyphButton>
+      iconSize={20}
+      color={colors.mutedForeground}
+      activeColor={colors.primary}
+      renderLeadingIcon={({ size, color }) => <Icon size={size} color={color} />}
+    />
   );
 }
 

@@ -1,7 +1,7 @@
 import { Check, Folder as FolderGlyph, Plus } from 'lucide-react-native';
 import React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { TextFieldInput } from '@oxy.so/bloom/text-field';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Text } from '@/components/ui/text';
@@ -71,15 +71,18 @@ export function FolderPickerDialog({
             />
           </View>
           {draft.trim().length > 0 && (
-            <GlyphButton
+            <Button
+              appearance="plain"
+              tone="neutral"
+              iconOnly
               disabled={createFolder.isPending}
               onPress={create}
               accessibilityLabel={t('common.create')}
               color={colors.primary}
               size={36}
-            >
-              {(foreground) => <Plus size={20} color={foreground} />}
-            </GlyphButton>
+              iconSize={20}
+              renderLeadingIcon={({ size, color }) => <Plus size={size} color={color} />}
+            />
           )}
         </View>
 

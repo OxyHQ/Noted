@@ -1,4 +1,4 @@
-import { Button, GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Card } from '@oxy.so/bloom/card';
 import { TextFieldInput } from '@oxy.so/bloom/text-field';
 import React from 'react';
@@ -56,19 +56,22 @@ function ToolButton({
   activeColor?: string;
   disabled?: boolean;
 }) {
+  const { colors } = useColorScheme();
   return (
-    <GlyphButton
+    <Button
+      appearance="plain"
+      tone="neutral"
+      iconOnly
       onPress={onPress}
       disabled={disabled}
       accessibilityLabel={label}
       size={36}
-      glyphSize={18}
+      iconSize={18}
       color={color}
       pressed={active}
-      activeColor={activeColor}
-    >
-      {(foreground) => <Icon size={18} color={foreground} />}
-    </GlyphButton>
+      activeColor={activeColor ?? colors.primary}
+      renderLeadingIcon={({ size, color: foreground }) => <Icon size={size} color={foreground} />}
+    />
   );
 }
 
@@ -178,22 +181,28 @@ export function QuickCapture({
           >
             {t('notes.takeANote')}
           </Button>
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
+            iconOnly
             onPress={onCreateChecklist}
             accessibilityLabel={t('notes.newChecklist')}
             size={40}
-            glyphSize={20}
-          >
-            {(foreground) => <CheckSquare size={20} color={foreground} />}
-          </GlyphButton>
-          <GlyphButton
+            iconSize={20}
+            color={colors.mutedForeground}
+            renderLeadingIcon={({ size, color }) => <CheckSquare size={size} color={color} />}
+          />
+          <Button
+            appearance="plain"
+            tone="neutral"
+            iconOnly
             onPress={onCreateAttachment}
             accessibilityLabel={t('notes.attachFile')}
             size={40}
-            glyphSize={20}
-          >
-            {(foreground) => <Paperclip size={20} color={foreground} />}
-          </GlyphButton>
+            iconSize={20}
+            color={colors.mutedForeground}
+            renderLeadingIcon={({ size, color }) => <Paperclip size={size} color={color} />}
+          />
         </Card>
       </Animated.View>
     );
@@ -300,16 +309,19 @@ export function QuickCapture({
             {t(saving ? 'notes.saveStatus.saving' : 'common.close')}
           </Button>
         </View>
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
+          iconOnly
           disabled={saving}
           onPress={() => (title.trim() || body.trim() ? setDiscardOpen(true) : reset())}
           accessibilityLabel={t('common.cancel')}
           size={28}
-          glyphSize={14}
+          iconSize={14}
+          color={colors.mutedForeground}
           style={{ position: 'absolute', right: 8, top: 8 }}
-        >
-          {(foreground) => <X size={14} color={foreground} />}
-        </GlyphButton>
+          renderLeadingIcon={({ size, color }) => <X size={size} color={color} />}
+        />
 
         <Dialog open={discardOpen} onOpenChange={setDiscardOpen}>
           <DialogContent>

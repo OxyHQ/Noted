@@ -73,8 +73,6 @@ vi.mock('@oxy.so/bloom/button', async () => {
   const { createElement } = await import('react');
   return {
     Button: 'Button',
-    GlyphButton: ({ children: _children, ...props }: Record<string, unknown>) =>
-      createElement('glyph', props),
   };
 });
 vi.mock('@oxy.so/bloom/dialog', () => ({ Dialog: 'Dialog' }));

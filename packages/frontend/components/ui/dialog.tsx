@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { View, Pressable } from 'react-native';
 import { Dialog as BloomDialog } from '@oxy.so/bloom/dialog';
-import { CloseButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
+import { RiCloseLine } from '@oxy.so/bloom/icons/RiCloseLine';
 import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/lib/utils';
 import { Text } from './text';
@@ -79,7 +80,11 @@ const DialogContent = React.forwardRef<React.ElementRef<typeof View>, DialogCont
         <View ref={ref} className={cn('gap-4', className)} {...props}>
           {shouldShowClose && (
             <View className="items-end">
-              <CloseButton
+              <Button
+                appearance="subtle"
+                tone="neutral"
+                size="xs"
+                icon={RiCloseLine}
                 accessibilityLabel={t('common.close')}
                 onPress={() => onOpenChange?.(false)}
               />

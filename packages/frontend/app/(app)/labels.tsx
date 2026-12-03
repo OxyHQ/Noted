@@ -9,7 +9,6 @@ import { View, type TextInputInstance, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { TextField, TextFieldInput, TextFieldIcon } from '@oxy.so/bloom/text-field';
 import { Button } from '@oxy.so/bloom/button';
-import { ButtonGroup } from '@oxy.so/bloom/button-group';
 import { RiPriceTag3Line } from '@oxy.so/bloom/icons/RiPriceTag3Line';
 import { RiAddLine } from '@oxy.so/bloom/icons/RiAddLine';
 import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
@@ -228,7 +227,7 @@ function LabelRow({
               returnKeyType="done"
             />
           </TextField>
-          <ButtonGroup>
+          <Button.Group>
             <Button
               iconOnly
               icon={RiCheckLine}
@@ -244,7 +243,7 @@ function LabelRow({
               onPress={() => setEditing(false)}
               accessibilityLabel={t('common.cancel')}
             />
-          </ButtonGroup>
+          </Button.Group>
         </View>
         <LabelColorPicker
           value={color}
@@ -270,7 +269,7 @@ function LabelRow({
       <View style={{ flex: 1, alignItems: 'flex-start' }}>
         <LabelChip label={label} onPress={onOpen} />
       </View>
-      <ButtonGroup>
+      <Button.Group>
         <Button onPress={startEditing} accessibilityLabel={`${t('common.edit')} ${label.name}`}>
           {t('common.edit')}
         </Button>
@@ -281,7 +280,7 @@ function LabelRow({
           onPress={onDelete}
           accessibilityLabel={`${t('common.delete')} ${label.name}`}
         />
-      </ButtonGroup>
+      </Button.Group>
     </View>
   );
 }

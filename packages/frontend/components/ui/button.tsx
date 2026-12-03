@@ -28,13 +28,16 @@ export const Button = React.forwardRef<React.ComponentRef<typeof BloomButton>, B
           ? 'neutral'
           : 'accent';
     // Plain labels let Bloom paint the correct foreground for hover/disabled/tone.
-    const label = React.Children.map(children, (child) =>
-      React.isValidElement<{ children?: React.ReactNode }>(child) &&
-      (child.type === Text || child.type === BloomText) &&
-      (typeof child.props.children === 'string' || typeof child.props.children === 'number')
-        ? child.props.children
-        : child,
-    );
+    const label =
+      typeof children === 'function'
+        ? children
+        : React.Children.map(children, (child) =>
+            React.isValidElement<{ children?: React.ReactNode }>(child) &&
+            (child.type === Text || child.type === BloomText) &&
+            (typeof child.props.children === 'string' || typeof child.props.children === 'number')
+              ? child.props.children
+              : child,
+          );
     return (
       <TextClassContext.Provider value={undefined}>
         <BloomButton

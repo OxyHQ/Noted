@@ -59,7 +59,7 @@ export default function ForgotPasswordScreen() {
             {'\n'}
             <Text className="font-medium text-foreground">{email}</Text>
           </Text>
-          <AuthButton onPress={() => router.back()} className="w-full">
+          <AuthButton onPress={() => router.back()}>
             {t('forgotPassword.returnToSignIn')}
           </AuthButton>
           <Pressable
@@ -105,7 +105,7 @@ export default function ForgotPasswordScreen() {
               disabled={loading || !email}
               isLoading={loading}
               loadingText={t('forgotPassword.sending')}
-              className="mt-3"
+              style={{ marginTop: 12 }}
             >
               {t('common.continue')}
             </AuthButton>
