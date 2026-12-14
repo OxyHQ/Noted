@@ -31,7 +31,7 @@ export function LabelChips({ labelIds, allLabels, max }: LabelChipsProps) {
       ))}
       {overflow > 0 && (
         <Chip size="sm" appearance="subtle" tone="neutral">
-          +{overflow}
+          {`+${overflow}`}
         </Chip>
       )}
     </View>

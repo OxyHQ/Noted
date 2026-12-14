@@ -1,0 +1,36 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@oxy.so/doctor/biome"],
+  "files": {
+    "includes": ["!docs/audits", "!packages/frontend/assets/loader-three-dots.json"]
+  },
+  // Biome 2.5 formatted neither; the base turns both off from @oxy.so/doctor 1.11.1 (remove then).
+  "markdown": { "formatter": { "enabled": false } },
+  "yaml": { "formatter": { "enabled": false } },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "plugins": ["./biome-plugins/no-unexpected-multiline.grit"],
+  "linter": {
+    "rules": {
+      "correctness": {
+        // <title> inside expo-router's <Head> is the web document's head, RNText is
+        // react-native's Text imported under another name, and Bloom's Chip renders a
+        // child that is ONE string inside its own <Text> (text plus an expression is an
+        // array, which it renders raw: pass a template literal).
+        "noReactNativeRawText": {
+          "level": "error",
+          "options": { "skip": ["title", "RNText", "Chip"] }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/frontend/**"],
+      "plugins": ["./biome-plugins/expo-env-vars.grit"]
+    }
+  ]
+}
