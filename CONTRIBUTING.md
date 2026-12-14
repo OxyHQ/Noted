@@ -38,7 +38,7 @@ A bun workspaces monorepo:
 ## Tests
 
 ```bash
-bun run --filter @noted/frontend test
+bun run test
 ```
 
 Vitest, with test files next to the source or under `__tests__`.
@@ -46,16 +46,14 @@ Vitest, with test files next to the source or under `__tests__`.
 CI runs the following on every pull request, and each line runs locally as written:
 
 ```bash
-bun run build:types
-bunx biome ci --error-on-warnings .  # Biome: lint + format check, whole repo, zero warnings
-bun run typecheck                    # tsc --noEmit for the app
-bun run --filter @noted/frontend test
-bun run build:frontend
+bun run check            # the gate: oxy-doctor, Android autolinking, lint (Biome, zero warnings),
+                         # translation keys, typecheck (builds shared-types, then tsc), tests
+bun run build:frontend   # the Expo web export
 ```
 
 ## Formatting and linting
 
-Biome (`biome.json` at the root) formats and lints every package; there is no
+Biome (`biome.jsonc` at the root) formats and lints every package; there is no
 ESLint or Prettier. `bun run lint` checks, `bun run lint:fix` applies safe
 fixes and formatting, `bun run format` only formats. Every rule runs at its
 recommended severity or stricter and CI fails on any warning; where code is
