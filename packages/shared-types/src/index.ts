@@ -294,10 +294,7 @@ export type GeneratedItemStatus = 'active' | 'resolved' | 'superseded' | 'remove
  *   text is opaque Markdown; see `lib/artifact/legacy.ts`.
  */
 export type GeneratedItemOrigin =
-  | 'transcript'
-  | 'explicit-instruction'
-  | 'derived-from-instruction'
-  | 'legacy';
+  'transcript' | 'explicit-instruction' | 'derived-from-instruction' | 'legacy';
 
 /**
  * A stretch of the recording an item came from.
@@ -326,13 +323,7 @@ export interface GeneratedItem {
 }
 
 export type GeneratedSectionKind =
-  | 'notes'
-  | 'concepts'
-  | 'examples'
-  | 'ideas'
-  | 'decisions'
-  | 'takeaways'
-  | 'custom';
+  'notes' | 'concepts' | 'examples' | 'ideas' | 'decisions' | 'takeaways' | 'custom';
 
 /**
  * Everything a block carries regardless of what it is.
