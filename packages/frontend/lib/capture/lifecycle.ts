@@ -16,12 +16,7 @@
 
 /** The microphone. Nothing else. */
 export type CaptureStatus =
-  | 'starting'
-  | 'recording'
-  | 'stopping'
-  | 'stopped'
-  | 'interrupted'
-  | 'failed';
+  'starting' | 'recording' | 'stopping' | 'stopped' | 'interrupted' | 'failed';
 
 /** Turning audio into words. */
 export type TranscriptionStatus = 'idle' | 'live' | 'pending' | 'running' | 'complete' | 'failed';
@@ -173,11 +168,7 @@ export function isRecordingSafe(lifecycle: CaptureLifecycle): boolean {
  * directions are here so a row can be understood whichever build wrote it.
  */
 export type LegacyCaptureState =
-  | 'recording'
-  | 'interrupted'
-  | 'transcribing'
-  | 'complete'
-  | 'failed';
+  'recording' | 'interrupted' | 'transcribing' | 'complete' | 'failed';
 
 export function lifecycleFromLegacyState(state: LegacyCaptureState): CaptureLifecycle {
   switch (state) {

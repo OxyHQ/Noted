@@ -603,23 +603,25 @@ it('requires ready status after a successful download before selecting', async (
   );
 });
 
+let sttModelsHook: ReturnType<typeof useSttModels> | undefined;
+function SttModelsHarness() {
+  sttModelsHook = useSttModels();
+  return null;
+}
+
 it('preserves the original download error if the subsequent refresh also fails', async () => {
   const original = new Error('download failed');
   const absent = { tiny: 'absent', base: 'absent', small: 'absent' };
   state.states.mockResolvedValueOnce(absent).mockRejectedValueOnce(new Error('status unavailable'));
   state.download.mockRejectedValueOnce(original);
-  let hook: ReturnType<typeof useSttModels> | undefined;
-  function HookHarness() {
-    hook = useSttModels();
-    return null;
-  }
+  sttModelsHook = undefined;
   await act(async () => {
-    root = create(React.createElement(HookHarness));
+    root = create(React.createElement(SttModelsHarness));
   });
   await vi.waitFor(() => expect(state.states).toHaveBeenCalledOnce());
   let result: unknown;
   await act(async () => {
-    result = await hook?.download('tiny').catch((error: unknown) => error);
+    result = await sttModelsHook?.download('tiny').catch((error: unknown) => error);
   });
   expect(result).toBe(original);
 });

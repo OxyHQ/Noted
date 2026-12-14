@@ -4,14 +4,20 @@ Oxy's local-first notes and meeting-capture app: an Expo frontend (`packages/fro
 
 ## Commands
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
 ```bash
 bun install                                # postinstall builds shared-types
 bun run dev                                # Expo app; bun run dev:frontend adds --clear --tunnel
-bun run lint                               # Biome check; bun run lint:fix to apply
-bun run typecheck
-bun run --filter @noted/frontend test      # Vitest
+bun run lint:fix                           # Biome, applying safe fixes and formatting
 bun run build:frontend                     # builds shared-types first
-bun run test:worker                        # scripts/frontend-worker.test.ts
+bun run test:worker                        # scripts/frontend-worker.test.ts (not in CI)
 ```
 
 Use Bun only (pinned in `packageManager`). Run `bun run build:types` after changing a shared type.
@@ -48,7 +54,7 @@ Ask first: changing `.github/workflows/` (the owner reviews every workflow becau
 
 ## Testing
 
-Run lint, typecheck and the frontend tests for any frontend change, and `bun run build:frontend` when touching `shared-types` or build config. Done means the CI list in `CONTRIBUTING.md` passes locally (`bunx biome ci --error-on-warnings .` is the exact lint gate).
+Run `bun run check` for any change, and `bun run build:frontend` when touching `shared-types` or build config. Done means `bun run check` passes locally: it is exactly CI's gate (`CONTRIBUTING.md`).
 
 ## PR and commit rules
 

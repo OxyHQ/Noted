@@ -125,7 +125,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.3
+          bun-version-file: package.json
 
       - uses: actions/setup-node@v7
         with:
@@ -134,48 +134,28 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Fails on a second copy of a package the Oxy packages share (zod among
-      # them) or a native peer of the installed services the app does not declare.
-      - name: Oxy dependency health (oxy-doctor)
-        run: bun run doctor:oxy
+      # `bun run check` is the whole gate, in this order (package.json):
+      # - doctor:oxy fails on a second copy of a package the Oxy packages share
+      #   (zod among them) or a native peer of the installed services the app
+      #   does not declare; check:android-autolinking checks device-session
+      #   autolinking.
+      # - lint: Biome formats and lints the whole repository (app, shared types,
+      #   scripts) from the root biome.jsonc, read-only, with the warning count
+      #   held at zero (--error-on-warnings).
+      # - i18n:check: translation keys follow ADR 0055 (nested identifier
+      #   segments under a namespace, every locale shaped like English).
+      # - typecheck builds shared types first: `@noted/shared-types` resolves
+      #   through `main: ./dist/index.js` and `dist/` is gitignored, so on a clean
+      #   checkout nothing can resolve it. The build does not typecheck (Metro and
+      #   Babel strip types), so this is the only place `tsc` runs, and it is what
+      #   reports invalid regular expressions that ESLint's no-invalid-regexp used
+      #   to catch and Biome's parser does not.
+      # - test: the app's suite, including the source checks that guard against
+      #   the two-writers bug.
+      - name: Check (bun run check)
+        run: bun run check
 
-      - name: Check Android device-session autolinking
-        run: bun run check:android-autolinking
-
-      # `@noted/shared-types` resolves through `main: ./dist/index.js`, and
-      # `dist/` is gitignored — so on a clean checkout the package cannot be
-      # resolved at all and any test file that reaches it fails to LOAD. A
-      # developer machine hides this behind a `dist/` left over from an earlier
-      # build; only CI starts without one.
-      - name: Build shared types
-        run: bun run build:types
-
-      # Biome formats and lints the whole repository (app, shared types,
-      # scripts) from the root biome.json. `biome ci` never writes.
-      # Several recommended rules default to warning severity, which `biome ci`
-      # would otherwise let through; the warning count is held at zero.
-      - name: Lint & format check (Biome)
-        run: bunx biome ci --error-on-warnings .
-
-      # Translation keys follow ADR 0055: nested identifier segments under a
-      # namespace, every locale shaped like English. Missing translations warn.
-      - name: Translation keys (ADR 0055)
-        run: bun run i18n:check
-
-      # The build does not typecheck: Metro/Babel bundles the app and strips
-      # types. This is the only place `tsc` runs, and it is what reports invalid
-      # regular expressions (bad group references, out-of-order quantifiers,
-      # unknown Unicode properties) that ESLint's no-invalid-regexp used to
-      # catch and Biome's parser does not.
-      - name: Typecheck
-        run: bun run typecheck
-
-      # The app's suite was not run here, so every guard in it — including the
-      # source checks that are the only thing standing between a refactor and
-      # the two-writers bug coming back — passed by never executing.
-      - name: Run app tests
-        run: bun run --filter @noted/frontend test
-
+      # Not part of `check`: it writes the generated android/ project.
       - name: Verify Android prebuild and shared signing
         run: |
           cd packages/frontend
@@ -224,7 +204,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.3
+          bun-version-file: package.json
 
       - uses: actions/setup-node@v7
         with:
