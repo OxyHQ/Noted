@@ -25,6 +25,8 @@ on purpose (that one builds shared types and runs every test); CI runs all of `b
   unexpected error lets the push through with a warning.
 - The checks read the working tree, so they speak only for the commit that is checked out.
 - `git push origin HEAD` is understood; deleting a branch and pushing a tag are never checked.
+- `scripts/test-pre-push.mjs` holds the hook's fixture tests (`bun run test:pre-push`); they are part
+  of `bun run test`, so CI runs them.
 
 ## Skipping
 

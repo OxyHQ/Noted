@@ -17,7 +17,8 @@ bun install                                # postinstall builds shared-types
 bun run dev                                # Expo app; bun run dev:frontend adds --clear --tunnel
 bun run lint:fix                           # Biome, applying safe fixes and formatting
 bun run build:frontend                     # builds shared-types first
-bun run test:worker                        # scripts/frontend-worker.test.ts (not in CI)
+bun run test:worker                        # scripts/frontend-worker.test.ts (part of `test`)
+bun run test:pre-push                      # the pre-push hook's fixture tests (part of `test`)
 ```
 
 Use Bun only (pinned in `packageManager`). Run `bun run build:types` after changing a shared type.

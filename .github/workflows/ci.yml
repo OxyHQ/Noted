@@ -151,7 +151,8 @@ jobs:
       #   reports invalid regular expressions that ESLint's no-invalid-regexp used
       #   to catch and Biome's parser does not.
       # - test: the app's suite, including the source checks that guard against
-      #   the two-writers bug.
+      #   the two-writers bug, then the web Worker's tests (test:worker) and the
+      #   pre-push hook's fixture tests (test:pre-push).
       - name: Check (bun run check)
         run: bun run check
 
