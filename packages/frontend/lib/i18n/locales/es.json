@@ -535,10 +535,6 @@
     "proUsage": "Full-featured AI assistant",
     "maxUsage": "Extended capacity for power users",
     "ultraUsage": "Maximum power for heavy workloads",
-    "codeaTitle": "Ship faster with Codea",
-    "codeaSubtitle": "AI-powered code completions, inline chat, and agentic workflows for VS Code & CLI",
-    "codeaProUsage": "AI-powered code completions & chat",
-    "codeaMaxUsage": "Maximum coding capacity",
     "sharedCredits": "Credits shared with your Noted plan",
     "teamTitle": "Team",
     "teamDescription": "Scale your team's productivity with Noted",
@@ -1418,8 +1414,8 @@
     "toggleView": "Cambiar entre cuadrícula y lista"
   },
   "alia": {
-    "askAlia": "Preguntar a Alia",
-    "subtitle": "Los chats con Alia se procesan en los servidores de Oxy y, si preguntas por tus notas, Alia las lee allí. Tus grabaciones nunca salen de tu dispositivo.",
+    "askAlia": "Preguntar a Gemies",
+    "subtitle": "Los chats con Gemies se procesan en los servidores de Oxy y, si preguntas por tus notas, Gemies las lee allí. Tus grabaciones nunca salen de tu dispositivo.",
     "clientContext": "El usuario está en Noted, su app de notas. Si tienes herramientas de Noted disponibles, puedes buscar o modificar sus notas con ellas, pero solo cuando el usuario lo pida y diciendo únicamente lo que muestre el resultado de la herramienta. Si no tienes herramientas de Noted, di que no puedes acceder a sus notas y pídele que pegue el texto. Nunca afirmes haber leído o modificado una nota sin un resultado de herramienta.",
     "suggestions": {
       "plan": {
